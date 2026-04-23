@@ -1,0 +1,10 @@
+Cole isto no console do navegador (F12):
+
+fetch('http://localhost:3000/api/blog_posts')
+  .then(r => r.json())
+  .then(d => {
+    console.log('Posts completos:')
+    d.data.forEach(p => console.log('ID:', p.id, '| SLUG:', p.slug, '| TITLE:', p.title))
+  })
+
+Depois copie todo o resultado e cole em erros.txt

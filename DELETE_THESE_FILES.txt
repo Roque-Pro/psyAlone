@@ -1,0 +1,11 @@
+DELETE OS ARQUIVOS .JS DUPLICADOS (conflitam com .tsx):
+
+c:\Users\User\Desktop\workspace\ClubeDoVidro\Psy\src\components\Navbar.js
+c:\Users\User\Desktop\workspace\ClubeDoVidro\Psy\src\components\Sidebar.js
+c:\Users\User\Desktop\workspace\ClubeDoVidro\Psy\src\pages\index.js
+c:\Users\User\Desktop\workspace\ClubeDoVidro\Psy\src\pages\HomePage.js
+c:\Users\User\Desktop\workspace\ClubeDoVidro\Psy\src\pages\DashboardPage.js
+c:\Users\User\Desktop\workspace\ClubeDoVidro\Psy\src\pages\BlogPage.js
+c:\Users\User\Desktop\workspace\ClubeDoVidro\Psy\src\pages\AvaliacaoPage.js
+
+Depois recarregue o navegador com Ctrl+Shift+R (hard refresh)

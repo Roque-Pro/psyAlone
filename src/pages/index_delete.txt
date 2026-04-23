@@ -1,0 +1,3 @@
+DELETAR ARQUIVO: c:\Users\User\Desktop\workspace\ClubeDoVidro\Psy\src\pages\index.js
+
+Depois faça Ctrl+Shift+R no navegador para reload hard.

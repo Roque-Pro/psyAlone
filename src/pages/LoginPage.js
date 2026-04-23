@@ -1,0 +1,42 @@
+import { jsx as _jsx, jsxs as _jsxs, Fragment as _Fragment } from "react/jsx-runtime";
+import { useState } from 'react';
+import { useNavigate, Link } from 'react-router-dom';
+import { Heart, Eye, EyeOff, ArrowRight, Shield, Zap, Smartphone } from 'lucide-react';
+import { auth } from '@/lib/db';
+import { toast } from 'sonner';
+export function LoginPage() {
+    const navigate = useNavigate();
+    const [loading, setLoading] = useState(false);
+    const [showPassword, setShowPassword] = useState(false);
+    const [email, setEmail] = useState('');
+    const [password, setPassword] = useState('');
+    const handleLogin = async (e) => {
+        e.preventDefault();
+        setLoading(true);
+        try {
+            const { data, error } = await auth.signIn(email, password);
+            if (error) {
+                toast.error(error.message || 'Erro ao fazer login');
+                console.error('Erro de login:', error);
+            }
+            else if (data?.user) {
+                toast.success('Login realizado com sucesso!');
+                setTimeout(() => {
+                    navigate('/dashboard');
+                }, 500);
+            }
+        }
+        catch (err) {
+            toast.error('Erro inesperado ao fazer login');
+            console.error('Erro:', err);
+        }
+        finally {
+            setLoading(false);
+        }
+    };
+    return (_jsxs("div", { className: "h-screen flex overflow-hidden bg-white", children: [_jsxs("div", { className: "hidden lg:flex lg:w-1/2 bg-gradient-to-br from-rose-600 via-pink-600 to-purple-600 relative overflow-hidden", children: [_jsx("div", { className: "absolute top-0 right-0 w-96 h-96 bg-white/10 rounded-full blur-3xl -mr-32 -mt-32" }), _jsx("div", { className: "absolute bottom-0 left-0 w-96 h-96 bg-white/10 rounded-full blur-3xl -ml-32 -mb-32" }), _jsxs("div", { className: "relative z-10 flex flex-col justify-between p-12 text-white", children: [_jsxs(Link, { to: "/", className: "flex items-center gap-3 group", children: [_jsx("div", { className: "p-3 bg-white/20 group-hover:bg-white/30 rounded-lg transition-all duration-300", children: _jsx(Heart, { className: "w-6 h-6 text-white", fill: "white" }) }), _jsxs("div", { children: [_jsx("p", { className: "font-serif text-2xl font-bold", children: "Dra Glenda Marquez" }), _jsx("p", { className: "text-sm text-white/80 font-light", children: "Psicoterapia & Bem-estar" })] })] }), _jsxs("div", { className: "space-y-8", children: [_jsxs("div", { className: "space-y-4", children: [_jsx("h1", { className: "text-5xl font-serif font-bold leading-tight", children: "Bem-vindo ao Seu Painel" }), _jsx("p", { className: "text-xl text-white/90 font-light leading-relaxed", children: "Acesse seu espa\u00E7o exclusivo para gerenciar avalia\u00E7\u00F5es, pacientes e toda sua pr\u00E1tica cl\u00EDnica com seguran\u00E7a e efici\u00EAncia." })] }), _jsx("div", { className: "space-y-3 pt-4", children: [
+                                            { Icon: Shield, text: 'Dados 100% protegidos' },
+                                            { Icon: Zap, text: 'Acesso rápido e seguro' },
+                                            { Icon: Smartphone, text: 'Compatível com todos os dispositivos' },
+                                        ].map((feature, i) => (_jsxs("div", { className: "flex items-center gap-3 text-white/90", children: [_jsx(feature.Icon, { className: "w-5 h-5", strokeWidth: 1.5 }), _jsx("span", { className: "font-light", children: feature.text })] }, i))) })] }), _jsx("div", { className: "text-white/70 font-light text-sm", children: "\u00A9 2024 Dra Glenda Marquez. Todos os direitos reservados." })] })] }), _jsx("div", { className: "w-full lg:w-1/2 flex flex-col items-center justify-center px-6 md:px-12 py-8 overflow-y-auto", children: _jsxs("div", { className: "w-full max-w-sm space-y-8", children: [_jsxs(Link, { to: "/", className: "lg:hidden flex items-center gap-3 group", children: [_jsx("div", { className: "p-3 bg-gradient-to-br from-rose-600 to-pink-600 rounded-lg", children: _jsx(Heart, { className: "w-5 h-5 text-white", fill: "white" }) }), _jsx("span", { className: "font-serif text-lg font-bold text-gray-900", children: "Dra Glenda Marquez" })] }), _jsxs("div", { className: "space-y-2", children: [_jsx("h2", { className: "text-4xl font-serif font-bold text-gray-900", children: "Entrar na Sua Conta" }), _jsx("p", { className: "text-gray-600 font-light", children: "Entre com suas credenciais para acessar o painel" })] }), _jsxs("form", { onSubmit: handleLogin, className: "space-y-6", children: [_jsxs("div", { className: "space-y-2", children: [_jsx("label", { className: "block text-sm font-semibold text-gray-700", children: "Email" }), _jsx("input", { type: "email", value: email, onChange: (e) => setEmail(e.target.value), className: "w-full px-4 py-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-rose-500 focus:border-transparent font-light transition-all", placeholder: "seu@email.com", required: true, disabled: loading })] }), _jsxs("div", { className: "space-y-2", children: [_jsx("label", { className: "block text-sm font-semibold text-gray-700", children: "Senha" }), _jsxs("div", { className: "relative", children: [_jsx("input", { type: showPassword ? 'text' : 'password', value: password, onChange: (e) => setPassword(e.target.value), className: "w-full px-4 py-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-rose-500 focus:border-transparent font-light transition-all pr-12", placeholder: "\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022", required: true, disabled: loading }), _jsx("button", { type: "button", onClick: () => setShowPassword(!showPassword), className: "absolute right-4 top-1/2 -translate-y-1/2 text-gray-500 hover:text-gray-700 transition-colors", tabIndex: -1, children: showPassword ? (_jsx(EyeOff, { className: "w-5 h-5" })) : (_jsx(Eye, { className: "w-5 h-5" })) })] })] }), _jsxs("div", { className: "flex items-center justify-between text-sm", children: [_jsxs("label", { className: "flex items-center gap-2 cursor-pointer", children: [_jsx("input", { type: "checkbox", className: "w-4 h-4 rounded border-gray-300 text-rose-600 focus:ring-rose-500", disabled: loading }), _jsx("span", { className: "text-gray-600 font-light", children: "Lembrar-me" })] }), _jsx("a", { href: "#", className: "text-rose-600 hover:text-rose-700 font-semibold transition-colors", children: "Esqueceu a senha?" })] }), _jsx("button", { type: "submit", disabled: loading, className: "w-full px-6 py-3 bg-gradient-to-r from-rose-600 to-pink-600 text-white rounded-xl hover:shadow-lg transition-all duration-300 font-semibold flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed transform hover:scale-105", children: loading ? (_jsxs(_Fragment, { children: [_jsx("div", { className: "w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" }), "Entrando..."] })) : (_jsxs(_Fragment, { children: ["Entrar no Painel", _jsx(ArrowRight, { className: "w-4 h-4" })] })) })] }), _jsxs("div", { className: "relative", children: [_jsx("div", { className: "absolute inset-0 flex items-center", children: _jsx("div", { className: "w-full border-t border-gray-200" }) }), _jsx("div", { className: "relative flex justify-center text-sm", children: _jsx("span", { className: "px-3 bg-white text-gray-500 font-light", children: "Ou" }) })] }), _jsx("button", { type: "button", disabled: loading, className: "w-full px-6 py-3 border-2 border-gray-300 text-gray-700 rounded-xl hover:border-gray-400 hover:bg-gray-50 transition-all duration-300 font-semibold disabled:opacity-50", children: "Entrar com Google" }), _jsxs("div", { className: "bg-blue-50 border border-blue-200 p-4 rounded-xl flex gap-3", children: [_jsx(Smartphone, { className: "w-5 h-5 text-blue-600 flex-shrink-0 mt-0.5", strokeWidth: 1.5 }), _jsxs("p", { className: "text-xs text-blue-800 font-light", children: [_jsx("strong", { children: "Demo:" }), " Use qualquer email e senha para entrar no painel de teste."] })] }), _jsxs("div", { className: "text-center space-y-2", children: [_jsx("p", { className: "text-sm text-gray-600 font-light", children: "Seus dados est\u00E3o protegidos e seguros por criptografia de n\u00EDvel militar." }), _jsx(Link, { to: "/", className: "inline-block text-rose-600 hover:text-rose-700 font-semibold transition-colors", children: "\u2190 Voltar para home" })] })] }) })] }));
+}

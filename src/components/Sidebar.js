@@ -1,0 +1,10 @@
+import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
+import { Heart, BookOpen, LogOut } from 'lucide-react';
+import { Link, useLocation } from 'react-router-dom';
+export function Sidebar() {
+    const location = useLocation();
+    const isActive = (path) => location.pathname.startsWith(path)
+        ? 'bg-gradient-to-r from-rose-100 to-pink-100 text-rose-700 border-r-4 border-rose-500'
+        : 'text-gray-600 hover:text-rose-600 hover:bg-rose-50';
+    return (_jsxs("aside", { className: "w-64 bg-gradient-to-b from-white to-rose-50 border-r border-rose-100 h-screen sticky top-0 flex flex-col", children: [_jsx("div", { className: "p-6 border-b border-rose-100", children: _jsxs(Link, { to: "/dashboard", className: "flex items-center gap-3 group", children: [_jsx("div", { className: "p-2 bg-gradient-to-br from-rose-400 to-pink-500 rounded-xl group-hover:shadow-lg transition-shadow", children: _jsx(Heart, { className: "w-5 h-5 text-white", fill: "currentColor" }) }), _jsxs("div", { children: [_jsx("h1", { className: "font-playfair font-bold text-gray-900", children: "Dra Glenda" }), _jsx("p", { className: "text-xs text-rose-600 font-medium", children: "Painel" })] })] }) }), _jsxs("nav", { className: "flex-1 p-4 space-y-2", children: [_jsxs(Link, { to: "/dashboard/pacientes", className: `flex items-center gap-3 px-4 py-3 rounded-xl transition-all ${isActive('/dashboard/pacientes')}`, children: [_jsx(Heart, { className: "w-5 h-5", fill: "currentColor" }), _jsx("span", { className: "font-medium", children: "Pacientes" })] }), _jsxs(Link, { to: "/dashboard/blog", className: `flex items-center gap-3 px-4 py-3 rounded-xl transition-all ${isActive('/dashboard/blog')}`, children: [_jsx(BookOpen, { className: "w-5 h-5" }), _jsx("span", { className: "font-medium", children: "Blog" })] })] }), _jsx("div", { className: "p-4 border-t border-rose-100", children: _jsxs("button", { className: "flex items-center gap-3 px-4 py-3 text-red-600 hover:bg-red-50 rounded-xl transition-colors w-full", children: [_jsx(LogOut, { className: "w-5 h-5" }), _jsx("span", { className: "font-medium", children: "Sair" })] }) })] }));
+}

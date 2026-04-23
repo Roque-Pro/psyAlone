@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ansiedade Pós-Parto: Entendendo e Enfrentando</title>
+    <meta name="description" content="Ansiedade pós-parto é um tema cada vez mais discutido. Entenda como ela afeta as mães e como buscar ajuda especializada.">
+    <meta name="keywords" content="ansiedade pós-parto, saúde mental, psicologia clínica">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <ul>
+                <li><a href="#introducao">Introdução</a></li>
+                <li><a href="#desenvolvimento">Desenvolvimento</a></li>
+                <li><a href="#insights">Insights</a></li>
+                <li><a href="#conclusao">Conclusão</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main>
+        <section id="introducao" class="section">
+            <h1>Ansiedade Pós-Parto: Um Guia para Mães</h1>
+            <p>A ansiedade pós-parto é uma condição cada vez mais reconhecida e discutida. Segundo pesquisas, cerca de 10% das mulheres experimentam ansiedade significativa após o parto. É importante entender que essa condição não é apenas uma fase passageira, mas sim um sinal de que a saúde mental da mãe precisa de atenção.</p>
+            <img src="https://images.unsplash.com/photo-1506126613408-eca07ce68773?q=80&w=1000&auto=format&fit=crop&ixlib=rb-4.1.0" alt="Mãe e filho" class="image">
+            <button class="cta">Agende uma consulta</button>
+        </section>
+        <section id="desenvolvimento" class="section">
+            <h2>O que é Ansiedade Pós-Parto?</h2>
+            <p>A ansiedade pós-parto é caracterizada por sentimentos de ansiedade, medo e preocupação excessiva em relação ao bem-estar do bebê e da mãe. Isso pode incluir medo de não ser uma boa mãe, medo de que algo aconteça ao bebê, ou medo de perder o controle.</p>
+            <img src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?q=80&w=1000&auto=format&fit=crop&ixlib=rb-4.1.0" alt="Ansiedade" class="image">
+            <p>Segundo estudos, a ansiedade pós-parto pode ser causada por uma combinação de fatores, incluindo mudanças hormonais, falta de sono, e pressão social para ser uma mãe perfeita.</p>
+        </section>
+        <section id="insights" class="section">
+            <h2>Insights e Dicas para Mães</h2>
+            <p>É importante lembrar que a ansiedade pós-parto não é uma falha pessoal, e que buscar ajuda é um sinal de força. Aqui estão algumas dicas para mães que estão experimentando ansiedade pós-parto:</p>
+            <ul>
+                <li>Busque apoio de familiares e amigos</li>
+                <li>Pratique técnicas de relaxamento, como meditação e respiração profunda</li>
+                <li>Busque ajuda profissional, como um terapeuta ou psicólogo</li>
+            </ul>
+            <img src="https://images.unsplash.com/photo-1544367567-0d6fcffe7ef1?q=80&w=1000&auto=format&fit=crop&ixlib=rb-4.1.0" alt="Cuidado pessoal" class="image">
+            <button class="cta">Conversar com especialista</button>
+        </section>
+        <section id="conclusao" class="section">
+            <h2>Conclusão</h2>
+            <p>A ansiedade pós-parto é uma condição séria que afeta muitas mães. No entanto, com a ajuda certa e o apoio necessário, é possível superar essa condição e se tornar uma mãe feliz e saudável.</p>
+            <p>Se você está experimentando ansiedade pós-parto, não hesite em buscar ajuda. Ligue para <a href="https://wa.me/3299107516">3299107516</a> para conversar com um especialista.</p>
+            <button class="cta">Agende uma consulta</button>
+        </section>
+    </main>
+</body>
+</html>
